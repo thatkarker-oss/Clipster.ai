@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#09090d"/>
+<title>ClipRush AI</title>
+<style>
+:root{--bg:#09090d;--panel:#15151e;--panel2:#1d1d28;--line:#2d2d3a;--text:#f7f7fb;--muted:#9999aa;--green:#b8f34a;--purple:#a477ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:650px;margin:auto;padding:20px 16px 48px}.top{display:flex;align-items:center;gap:12px;margin:8px 0 24px}.logo{height:44px;width:44px;border-radius:14px;background:#222231;display:grid;place-items:center;font-size:22px;border:1px solid var(--line)}
+.brand{font-weight:950;letter-spacing:1.5px;font-size:18px}.brand span{color:var(--green)}.sub{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.hero{padding:22px;border:1px solid #373044;border-radius:24px;background:radial-gradient(ellipse at 90% 0%,#33234d 0,transparent 45%),#171720}
+.tag{display:inline-block;border:1px solid #b8f34a66;color:var(--green);border-radius:30px;padding:6px 10px;font-size:9px;font-weight:900;letter-spacing:1px}
+h1{font-size:36px;line-height:1.04;letter-spacing:-1.5px;margin:18px 0 12px}h1 span{color:var(--green)}p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.stats{display:flex;justify-content:space-between;margin-top:22px;gap:10px}.stats b{display:block;font-size:16px}.stats small{font-size:8px;color:var(--muted);letter-spacing:1px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section h2{font-size:18px;margin:0}.step{font-size:9px;color:var(--purple);border:1px solid #a477ff66;border-radius:20px;padding:6px 9px;font-weight:900}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:9px;letter-spacing:1.2px;font-weight:900;color:var(--muted);margin:4px 0 9px}
+input{width:100%;background:#0d0d13;border:1px solid var(--line);border-radius:12px;padding:14px;color:white;font-size:13px;outline:none}input:focus{border-color:var(--purple)}
+.row{display:flex;gap:9px;margin:12px 0}.choice{flex:1;border:1px solid var(--line);background:#101017;color:var(--muted);padding:12px 8px;border-radius:11px;font-size:11px;font-weight:850}
+.choice.active{border-color:var(--green);background:#1b2117;color:var(--green)}
+.mode{flex:1;text-align:left;min-height:68px}.mode strong{display:block}.mode small{display:block;color:var(--muted);font-size:10px;margin-top:6px;font-weight:400}
+.primary{width:100%;background:var(--green);color:#11150b;border:0;border-radius:12px;padding:16px;font-size:11px;font-weight:950;letter-spacing:1px;margin-top:8px}
+.note{font-size:10px;line-height:1.5;color:#858596;margin-top:10px}
+.empty{text-align:center;padding:24px 16px}.empty .symbol{font-size:27px;background:#292438;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin:0 auto 12px}.empty b{display:block;margin-bottom:7px}
+.clip{display:flex;gap:12px;align-items:center}.thumb{width:86px;height:112px;border-radius:12px;background:linear-gradient(145deg,#302544,#15151e);display:grid;place-items:center;font-size:26px;flex-shrink:0}.clip h3{font-size:13px;margin:0 0 6px}.clip small{color:var(--muted);font-size:10px}.bar{height:5px;background:#30303d;border-radius:8px;margin-top:12px;overflow:hidden}.bar i{display:block;width:42%;height:100%;background:var(--green)}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:9px}.feature{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:11px;font-weight:750}.feature span{color:var(--green);margin-right:7px}
+footer{text-align:center;color:#686879;font-size:8px;letter-spacing:1px;margin-top:28px}
+#status{display:none;background:#242033;border:1px solid #594879;color:#e5d9ff;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;margin-top:12px}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo">⚡</div><div><div class="brand">CLIP<span>RUSH</span></div><div class="sub">AI STREAM CLIPPER</div></div></header>
+<section class="hero"><div class="tag">YOUR HIGHLIGHTS, FOUND BY AI</div><h1>Turn streams into<br><span>viral moments.</span></h1><p>Make short-form clips from your Kick and Twitch VODs. Choose automatic highlight discovery or take control and select moments yourself.</p><div class="stats"><div><b>9:16</b><small>VERTICAL READY</small></div><div><b>15–60s</b><small>CLIP LENGTH</small></div><div><b>AI + YOU</b><small>TWO WORKFLOWS</small></div></div></section>
+<div class="section"><h2>New project</h2><span class="step">STEP 01</span></div>
+<section class="card">
+<label for="url">PASTE A KICK OR TWITCH VOD LINK</label><input id="url" type="url" placeholder="https://www.twitch.tv/videos/…" autocomplete="url"/>
+<div class="row"><button class="choice active" id="twitch" onclick="source='twitch';selectSource()">◉ TWITCH</button><button class="choice" id="kick" onclick="source='kick';selectSource()">▰ KICK</button></div>
+<label>CLIPPING MODE</label><div class="row"><button class="choice mode active" id="auto" onclick="mode='auto';selectMode()"><strong>✦ AI AUTO</strong><small>Find highlights automatically</small></button><button class="choice mode" id="manual" onclick="mode='manual';selectMode()"><strong>✂ MANUAL</strong><small>Choose moments yourself</small></button></div>
+<button class="primary" onclick="createProject()">CREATE CLIPPING PROJECT →</button>
+<div class="note">Use VODs you own or have permission to process. This phone-friendly starter does not download or analyze streams yet.</div>
+<div id="status"></div>
+</section>
+<div class="section"><h2>Your workspace</h2><span class="step">PROJECTS</span></div>
+<section class="card empty" id="workspace"><div class="symbol">▣</div><b>Your clips will live here</b><p>Create a project to add it to your workspace.</p></section>
+<div class="section"><h2>Clip editor preview</h2><span class="step">EDITOR</span></div>
+<section class="card clip"><div class="thumb">▶</div><div><h3>Your next viral clip</h3><small>9:16 · 1080 × 1920<br/>Animated captions · Face tracking · Trim controls</small><div class="bar"><i></i></div><small>00:00 ━━━━━━━━━ 00:32</small></div></section>
+<div class="section"><h2>Made for creators</h2></div>
+<div class="features"><div class="feature"><span>✦</span>AI highlight detection</div><div class="feature"><span>Aa</span>Auto captions</div><div class="feature"><span>◎</span>Face tracking</div><div class="feature"><span>▣</span>Vertical export</div><div class="feature"><span>✂</span>Manual trimming</div><div class="feature"><span>↓</span>MP4 downloads</div></div>
+<footer>CLIPRUSH AI · BUILT FOR THE MOMENTS THAT MATTER</footer>
+</main>
+<script>
+let source='twitch',mode='auto';
+function selectSource(){document.getElementById('twitch').classList.toggle('active',source==='twitch');document.getElementById('kick').classList.toggle('active',source==='kick')}
+function selectMode(){document.getElementById('auto').classList.toggle('active',mode==='auto');document.getElementById('manual').classList.toggle('active',mode==='manual')}
+function createProject(){
+ const url=document.getElementById('url').value.trim(), status=document.getElementById('status');
+ let parsed; try{parsed=new URL(url)}catch(e){status.style.display='block';status.textContent='Please paste a valid Twitch or Kick VOD URL.';return}
+ const host=parsed.hostname.toLowerCase();
+ const isTwitch=host==='twitch.tv'||host.endsWith('.twitch.tv');
+ const isKick=host==='kick.com'||host.endsWith('.kick.com');
+ if(!isTwitch&&!isKick){status.style.display='block';status.textContent='This link does not look like a Twitch or Kick URL.';return}
+ source=isKick?'kick':'twitch';selectSource();
+ const box=document.getElementById('workspace');
+ const item=document.createElement('div');item.className='clip';item.style.textAlign='left';
+ const thumb=document.createElement('div');thumb.className='thumb';thumb.textContent='▶';
+ const details=document.createElement('div');details.style.minWidth='0';
+ const title=document.createElement('h3');title.textContent=(source==='kick'?'Kick':'Twitch')+' VOD · '+(mode==='auto'?'AI Auto':'Manual');
+ const link=document.createElement('small');link.textContent=url;link.style.overflowWrap='anywhere';
+ const state=document.createElement('small');state.style.display='block';state.style.marginTop='8px';state.style.color='#b8f34a';state.textContent='Project saved locally · backend not connected';
+ details.append(title,link,state);item.append(thumb,details);box.replaceChildren(item);box.classList.remove('empty');
+ status.style.display='block';status.textContent='Project created on this device. To detect highlights and render real MP4 clips, ClipRush still needs its secure video-processing backend. No stream has been downloaded or processed.';
+}
+</script></body></html>
